@@ -1,0 +1,80 @@
+<div class="profile-container">
+  <app-navbar></app-navbar>
+
+  <div class="profile-content">
+    <mat-card class="profile-card">
+      <mat-card-header class="profile-header">
+        <div class="profile-title-wrap">
+          <h1>My Profile</h1>
+          <p class="profile-subtitle">Manage your account details</p>
+        </div>
+
+        <button
+          mat-raised-button
+          color="primary"
+          class="edit-profile-btn"
+          type="button"
+          (click)="goToUpdateProfile()"
+        >
+          <i class="bi bi-pencil-square"></i>
+          <span>Edit Profile</span>
+        </button>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="avatar-section">
+          <div class="avatar-display">
+            <img
+              *ngIf="previewImage"
+              [src]="previewImage"
+              [alt]="currentUser?.name || 'Avatar'"
+              class="avatar-image"
+            />
+            <div *ngIf="!previewImage" class="avatar-placeholder">
+              <i class="bi bi-person-circle"></i>
+            </div>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <div class="profile-display">
+          <div class="profile-item">
+            <label>Full Name</label>
+            <p>{{ currentUser?.name }}</p>
+          </div>
+
+          <div class="profile-item">
+            <label>Email Address</label>
+            <p>{{ currentUser?.email }}</p>
+          </div>
+
+          <div class="profile-item">
+            <label>Member Since</label>
+            <p>{{ currentUser?.createdAt | date: 'mediumDate' }}</p>
+          </div>
+
+          <div class="profile-item">
+            <label>Account Status</label>
+            <p class="status-active">
+              <i class="bi bi-check-circle-fill"></i>
+              Active
+            </p>
+          </div>
+        </div>
+
+        <div class="bottom-actions">
+          <button
+            mat-stroked-button
+            type="button"
+            class="back-btn"
+            (click)="goToDashboard()"
+          >
+            <i class="bi bi-arrow-left"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

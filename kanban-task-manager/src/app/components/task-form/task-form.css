@@ -1,0 +1,212 @@
+.task-form-container {
+  min-width: 500px;
+  padding: 20px;
+}
+
+h2 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #f0f4f8;
+}
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.full-width {
+  width: 100%;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.half-width {
+  width: 100%;
+}
+
+mat-form-field {
+  width: 100%;
+  display: block;
+}
+
+mat-form-field::ng-deep {
+  .mat-mdc-form-field {
+    width: 100%;
+    margin-bottom: 8px;
+  }
+
+  .mat-mdc-text-field-wrapper {
+    padding-bottom: 24px !important;
+  }
+
+  .mat-error {
+    font-size: 12px !important;
+    margin-top: 4px !important;
+  }
+
+  .mat-mdc-input-element {
+    color: #2c3e50 !important;
+    background-color: #ffffff !important;
+  }
+
+  .mdc-text-field--filled .mdc-text-field__input {
+    color: #2c3e50 !important;
+    background-color: #ffffff !important;
+  }
+
+  .mat-mdc-form-field-label {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+    font-size: 14px !important;
+  }
+
+  .mdc-floating-label {
+    color: #2c3e50 !important;
+    font-weight: 600 !important;
+  }
+
+  .mdc-floating-label--float-above {
+    color: #667eea !important;
+    font-weight: 600 !important;
+  }
+
+  /* Light Mode Placeholder */
+  input::placeholder,
+  textarea::placeholder {
+    color: #999999 !important;
+    opacity: 1 !important;
+    font-weight: 500 !important;
+    font-size: 13px !important;
+  }
+
+  /* Hide placeholder on focus in light mode */
+  input:focus::placeholder,
+  textarea:focus::placeholder {
+    color: transparent !important;
+  }
+}
+
+/* Dark theme input styles for task form */
+:host-context(.dark-theme) mat-form-field::ng-deep {
+  .mat-mdc-input-element {
+    color: #ffffff !important;
+    background-color: #2a2a3e !important;
+  }
+
+  .mdc-text-field--filled .mdc-text-field__input {
+    color: #ffffff !important;
+    background-color: #2a2a3e !important;
+  }
+
+  .mdc-text-field--filled {
+    background-color: #2a2a3e !important;
+  }
+
+  .mat-mdc-form-field-label {
+    color: #64b5f6 !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+  }
+
+  .mdc-floating-label {
+    color: #64b5f6 !important;
+    font-weight: 700 !important;
+    font-size: 14px !important;
+  }
+
+  .mdc-floating-label--float-above {
+    color: #64b5f6 !important;
+    font-weight: 700 !important;
+  }
+
+  /* Placeholder text in inputs */
+  .mdc-text-field__input::placeholder {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+  }
+
+  /* Hide placeholder when field is focused or when it has a value (no placeholder shown) */
+  .mdc-text-field__input:focus::placeholder,
+  .mdc-text-field__input:not(:placeholder-shown)::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+
+  input::placeholder,
+  textarea::placeholder {
+    color: #ffffff !important;
+    opacity: 1 !important;
+    font-weight: 700 !important;
+    font-size: 13px !important;
+  }
+
+  /* Hide placeholder on focus or when input contains value for regular inputs */
+  input:focus::placeholder,
+  textarea:focus::placeholder,
+  input:not(:placeholder-shown)::placeholder,
+  textarea:not(:placeholder-shown)::placeholder {
+    color: transparent !important;
+    opacity: 0 !important;
+  }
+
+  /* Input text styling */
+  input {
+    color: #ffffff !important;
+    caret-color: #64b5f6 !important;
+  }
+
+  textarea {
+    color: #ffffff !important;
+    caret-color: #64b5f6 !important;
+  }
+}
+
+.button-group {
+  display: flex;
+  gap: 10px;
+  justify-content: flex-end;
+  margin-top: 10px;
+}
+
+button[mat-raised-button],
+button[mat-stroked-button] {
+  min-width: 120px;
+  height: 40px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+/* Dark Theme */
+:host-context(.dark-theme) h2 {
+  color: white;
+}
+
+:host-context(.dark-theme) .task-form-container {
+  background: #2a2a3e;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .task-form-container {
+    min-width: auto;
+    width: 100%;
+    max-width: 100%;
+    padding: 15px;
+  }
+
+  .form-row {
+    grid-template-columns: 1fr;
+  }
+
+  h2 {
+    font-size: 18px;
+  }
+}

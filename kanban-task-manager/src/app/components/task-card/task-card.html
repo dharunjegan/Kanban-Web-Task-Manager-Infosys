@@ -1,0 +1,56 @@
+<mat-card
+  class="task-card"
+  [class.overdue]="isOverdue()"
+>
+  <mat-card-header>
+    <div class="card-header">
+      <div class="task-priority" [style.background-color]="getPriorityColor()">
+        <i class="bi" [ngClass]="getPriorityIcon()"></i>
+      </div>
+
+      <h3 class="task-title">{{ task.title || 'Untitled Task' }}</h3>
+
+      <button
+        mat-icon-button
+        [matMenuTriggerFor]="menu"
+        class="menu-btn"
+        type="button"
+      >
+        <i class="bi bi-three-dots-vertical"></i>
+      </button>
+
+      <mat-menu #menu="matMenu">
+        <button mat-menu-item (click)="onEdit()">
+          <i class="bi bi-pencil"></i>
+          <span>Edit</span>
+        </button>
+
+        <button mat-menu-item (click)="onDelete()" class="delete-btn">
+          <i class="bi bi-trash"></i>
+          <span>Delete</span>
+        </button>
+      </mat-menu>
+    </div>
+  </mat-card-header>
+
+  <mat-card-content>
+    <p class="task-project">
+      <i class="bi bi-folder"></i>
+      {{ task.projectName || 'No Project' }}
+    </p>
+
+    <p class="task-description" *ngIf="task.description">
+      {{ task.description }}
+    </p>
+
+    <div class="task-footer">
+      <div class="deadline" [class.overdue]="isOverdue()">
+        <i class="bi bi-calendar-event"></i>
+        <span *ngIf="!isOverdue()">{{ getDaysRemaining() }}d remaining</span>
+        <span *ngIf="isOverdue()" class="overdue-text">Overdue</span>
+      </div>
+
+      <span class="status-badge">{{ formatStatus(task.status) }}</span>
+    </div>
+  </mat-card-content>
+</mat-card>

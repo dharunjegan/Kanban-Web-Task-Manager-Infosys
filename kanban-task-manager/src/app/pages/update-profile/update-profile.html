@@ -1,0 +1,110 @@
+<div class="update-profile-container">
+  <app-navbar></app-navbar>
+
+  <div class="update-profile-content">
+    <mat-card class="update-profile-card">
+      <mat-card-header class="update-header">
+        <div class="update-header-left">
+          <div>
+            <h1>Update Profile</h1>
+            <p>Update your personal details and security settings</p>
+          </div>
+
+          <button
+            mat-stroked-button
+            type="button"
+            class="top-back-btn"
+            (click)="goBack()"
+          >
+            <i class="bi bi-arrow-left"></i>
+            <span>Back to Dashboard</span>
+          </button>
+        </div>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="avatar-section">
+          <div class="avatar-display">
+            <img *ngIf="previewImage" [src]="previewImage" [alt]="currentUser?.name || 'Avatar'" class="avatar-image" />
+            <div *ngIf="!previewImage" class="avatar-placeholder">
+              <i class="bi bi-person-circle"></i>
+            </div>
+
+            <button
+              mat-mini-fab
+              color="primary"
+              type="button"
+              (click)="onUploadAvatar()"
+              class="upload-btn"
+            >
+              <i class="bi bi-camera"></i>
+            </button>
+          </div>
+
+          <input
+            #fileInput
+            type="file"
+            accept="image/*"
+            (change)="onFileSelected($event)"
+            hidden
+          />
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <form [formGroup]="profileForm" (ngSubmit)="onSave()" class="profile-form">
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Full Name</mat-label>
+            <input matInput formControlName="name" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Email Address</mat-label>
+            <input matInput type="email" formControlName="email" />
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>New Password</mat-label>
+            <input matInput [type]="hidePassword ? 'password' : 'text'" formControlName="password" />
+            <button mat-icon-button matSuffix type="button" (click)="togglePasswordVisibility()">
+              <i class="bi" [ngClass]="hidePassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </mat-form-field>
+
+          <mat-form-field appearance="outline" class="full-width">
+            <mat-label>Confirm Password</mat-label>
+            <input matInput [type]="hideConfirmPassword ? 'password' : 'text'" formControlName="confirmPassword" />
+            <button mat-icon-button matSuffix type="button" (click)="toggleConfirmPasswordVisibility()">
+              <i class="bi" [ngClass]="hideConfirmPassword ? 'bi-eye-slash' : 'bi-eye'"></i>
+            </button>
+          </mat-form-field>
+
+          <div class="success-banner" *ngIf="justSaved">
+            <i class="bi bi-check-circle-fill"></i>
+            <span>Profile updated successfully</span>
+          </div>
+
+          <div class="button-group">
+            <button mat-raised-button color="primary" type="submit" [disabled]="isLoading">
+              {{ isLoading ? 'Saving...' : 'Save Changes' }}
+            </button>
+
+            <button mat-stroked-button type="button" (click)="onCancel()">
+              Cancel
+            </button>
+
+            <button
+              mat-stroked-button
+              type="button"
+              class="back-btn"
+              (click)="goBack()"
+            >
+              <i class="bi bi-arrow-left"></i>
+              <span>Back</span>
+            </button>
+          </div>
+        </form>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

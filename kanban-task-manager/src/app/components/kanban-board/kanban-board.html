@@ -1,0 +1,190 @@
+<div class="kanban-container">
+  <div class="kanban-header">
+    <div class="header-left">
+      <h1>TaskFlow Board</h1>
+
+      <p class="stats">
+        <span><i class="bi bi-list-task"></i> {{ getTaskCount() }} Tasks</span>
+        <span><i class="bi bi-check-circle"></i> {{ getProgressPercentage() }}% Complete</span>
+      </p>
+
+      <div class="progress-container">
+        <div class="progress-info">
+          <span>Work Progress</span>
+          <span class="progress-percentage">
+            {{ getProgressPercentage() }}%
+          </span>
+        </div>
+
+        <div class="progress-bar">
+          <div class="progress-fill" [style.width.%]="getProgressPercentage()"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="search-bar">
+        <i class="bi bi-search"></i>
+
+        <input
+          type="text"
+          placeholder="Search tasks..."
+          [(ngModel)]="searchText"
+          (ngModelChange)="onSearchChange($event)"
+          class="search-input"
+        />
+
+        <button
+          mat-icon-button
+          *ngIf="searchText"
+          (click)="clearSearch()"
+          type="button"
+          class="clear-btn"
+        >
+          <i class="bi bi-x"></i>
+        </button>
+      </div>
+
+      <div class="inline-add-column" *ngIf="isAddingColumn; else addColumnButton">
+        <input
+          class="inline-column-input"
+          placeholder="Column name"
+          [(ngModel)]="newColumnName"
+          (keyup.enter)="saveNewColumn()"
+          (keyup.escape)="cancelAddColumn()"
+        />
+
+        <button mat-raised-button class="save-column-btn" (click)="saveNewColumn()">
+          Add
+        </button>
+
+        <button mat-stroked-button class="cancel-column-btn" (click)="cancelAddColumn()">
+          Cancel
+        </button>
+      </div>
+
+      <ng-template #addColumnButton>
+        <button
+          mat-raised-button
+          color="primary"
+          class="add-column-btn"
+          (click)="showAddColumnInput()"
+        >
+          <i class="bi bi-columns-gap"></i>
+          <span>Add Column</span>
+        </button>
+      </ng-template>
+    </div>
+  </div>
+
+  <div class="board-scroll" #boardScroller>
+    <div
+      class="kanban-board"
+      cdkDropList
+      cdkDropListOrientation="horizontal"
+      [cdkDropListData]="filteredColumns"
+      (cdkDropListDropped)="dropColumn($event)"
+    >
+      <div
+        *ngFor="let column of filteredColumns; trackBy: trackByColumn"
+        class="kanban-column"
+        cdkDrag
+        [cdkDragData]="column"
+        (cdkDragMoved)="onColumnDragMoved($event)"
+        (cdkDragEnded)="onColumnDragEnded()"
+      >
+        <div class="column-header" cdkDragHandle>
+          <div class="column-info" *ngIf="editingColumnId !== column.id; else renameColumnTpl">
+            <span class="column-dot" [style.background-color]="column.color"></span>
+
+            <h2>{{ column.title }}</h2>
+
+            <span class="task-count">
+              {{ column.tasks.length }}
+            </span>
+
+            <button
+              mat-icon-button
+              (click)="onAddTask(column.id)"
+              type="button"
+              class="column-add-task-btn"
+            >
+              <i class="bi bi-plus-lg"></i>
+            </button>
+
+            <button
+              mat-icon-button
+              [matMenuTriggerFor]="columnMenu"
+              type="button"
+              class="column-menu-btn"
+            >
+              <i class="bi bi-three-dots-vertical"></i>
+            </button>
+
+            <mat-menu #columnMenu="matMenu">
+              <button mat-menu-item (click)="startRenameColumn(column)">
+                <i class="bi bi-pencil"></i>
+                <span>Rename</span>
+              </button>
+
+              <button
+                mat-menu-item
+                *ngIf="!isDefaultColumn(column.id)"
+                (click)="onDeleteColumn(column)"
+              >
+                <i class="bi bi-trash"></i>
+                <span>Delete</span>
+              </button>
+            </mat-menu>
+          </div>
+
+          <ng-template #renameColumnTpl>
+            <div class="rename-column-box">
+              <input
+                class="rename-column-input"
+                [(ngModel)]="editingColumnName"
+                (keyup.enter)="saveRenameColumn(column)"
+                (keyup.escape)="cancelRenameColumn()"
+              />
+
+              <button mat-icon-button (click)="saveRenameColumn(column)" type="button">
+                <i class="bi bi-check-lg"></i>
+              </button>
+
+              <button mat-icon-button (click)="cancelRenameColumn()" type="button">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </ng-template>
+        </div>
+
+        <div
+          class="drop-zone"
+          cdkDropList
+          [id]="column.id"
+          [cdkDropListData]="column.tasks"
+          [cdkDropListConnectedTo]="connectedDropLists"
+          (cdkDropListDropped)="drop($event, column.id)"
+        >
+          <div *ngIf="column.tasks.length === 0" class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p>No tasks</p>
+          </div>
+
+          <div
+            *ngFor="let task of column.tasks; trackBy: trackByTask"
+            class="task-item"
+            cdkDrag
+            [cdkDragData]="task"
+          >
+            <app-task-card
+              [task]="task"
+              (delete)="onDeleteTask($event)"
+              (edit)="onEditTask($event)"
+            ></app-task-card>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

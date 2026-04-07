@@ -1,0 +1,247 @@
+.task-card {
+  margin-bottom: 12px;
+  border-radius: 8px;
+  cursor: grab;
+  transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+  background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+  border-left: 4px solid #667eea;
+  border-top: 2px solid transparent;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  overflow: hidden;
+}
+
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+  border-top-color: #667eea;
+}
+
+.task-card:active {
+  cursor: grabbing;
+}
+
+.task-card.overdue {
+  border-left-color: #FF6B6B;
+  border-top-color: #FF6B6B;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.05) 0%, rgba(255, 107, 107, 0.02) 100%);
+  box-shadow: 0 2px 8px rgba(255, 107, 107, 0.15);
+}
+
+.task-card::ng-deep {
+  .mat-mdc-card-header {
+    padding: 8px 12px;
+  }
+
+  .mat-mdc-card-content {
+    padding: 8px 12px 12px 12px;
+  }
+}
+
+.card-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.task-priority {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  font-size: 14px;
+  flex-shrink: 0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.task-title {
+  flex: 1;
+  margin: 0;
+  font-size: 14px;
+  font-weight: 600;
+  color: #2c3e50;
+  word-break: break-word;
+  line-height: 1.3;
+}
+
+.menu-btn {
+  color: #cbd5e0;
+  font-size: 14px;
+  transition: all 0.2s ease;
+}
+
+.menu-btn:hover {
+  color: #667eea;
+  transform: scale(1.1);
+}
+
+.task-project {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: #718096;
+  margin: 4px 0;
+  font-weight: 500;
+}
+
+.task-project i {
+  font-size: 12px;
+  color: #667eea;
+}
+
+.task-description {
+  font-size: 12px;
+  color: #718096;
+  margin: 6px 0 8px 0;
+  line-height: 1.4;
+  max-height: 50px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.task-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 11px;
+  padding-top: 8px;
+  border-top: 1px solid #e2e8f0;
+}
+
+.deadline {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: #718096;
+  font-weight: 500;
+}
+
+.deadline i {
+  font-size: 12px;
+  color: #667eea;
+}
+
+.deadline.overdue {
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+.overdue-text {
+  color: #FF6B6B;
+  font-weight: 600;
+}
+
+.status-badge {
+  background: linear-gradient(135deg, #f0f4f8 0%, #e8eef5 100%);
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 10px;
+  font-weight: 600;
+  color: #2c3e50;
+  text-transform: uppercase;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.delete-btn {
+  color: #FF6B6B !important;
+  transition: all 0.2s ease;
+}
+
+.delete-btn i {
+  color: #FF6B6B;
+}
+
+.delete-btn:hover {
+  transform: scale(1.15);
+}
+
+/* Dark Theme */
+:host-context(.dark-theme) .task-card {
+  background: linear-gradient(135deg, #1e1e2e 0%, #252535 100%);
+  border-left-color: #64b5f6;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+:host-context(.dark-theme) .task-card:hover {
+  box-shadow: 0 8px 16px rgba(100, 181, 246, 0.3);
+  border-top-color: #64b5f6;
+}
+
+:host-context(.dark-theme) .task-card.overdue {
+  border-left-color: #FF6B6B;
+  border-top-color: #FF6B6B;
+  background: linear-gradient(135deg, rgba(255, 107, 107, 0.1) 0%, rgba(255, 107, 107, 0.05) 100%);
+}
+
+:host-context(.dark-theme) .task-title {
+  color: #f0f4f8;
+}
+
+:host-context(.dark-theme) .menu-btn {
+  color: #7a8491;
+}
+
+:host-context(.dark-theme) .menu-btn:hover {
+  color: #64b5f6;
+}
+
+:host-context(.dark-theme) .task-project {
+  color: #a0aec0;
+}
+
+:host-context(.dark-theme) .task-project i {
+  color: #64b5f6;
+}
+
+:host-context(.dark-theme) .task-description {
+  color: #cbd5e0;
+}
+
+:host-context(.dark-theme) .task-footer {
+  border-top-color: #3f3f5c;
+}
+
+:host-context(.dark-theme) .deadline {
+  color: #a0aec0;
+}
+
+:host-context(.dark-theme) .deadline i {
+  color: #64b5f6;
+}
+
+:host-context(.dark-theme) .status-badge {
+  background: linear-gradient(135deg, #2a2a3e 0%, #252535 100%);
+  color: #cbd5e0;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Drag and Drop States */
+.task-card.cdk-drop-list-dragging {
+  opacity: 0.5;
+}
+
+.task-card.cdk-drag-preview {
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.3);
+  transform: rotate(2deg);
+}
+
+.task-card.cdk-drag-animating {
+  transition: transform 250ms cubic-bezier(0, 0, 0.2, 1);
+}
+
+@media (max-width: 600px) {
+  .task-card {
+    margin-bottom: 10px;
+  }
+
+  .task-title {
+    font-size: 13px;
+  }
+
+  .menu-btn {
+    font-size: 12px;
+  }
+}

@@ -1,0 +1,97 @@
+@import url('https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  overflow-x: hidden;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #0f1222;
+  color: #ffffff;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body.light-theme {
+  background: #f6f8fc;
+  color: #1f2937;
+}
+
+body.dark-theme {
+  background: #0f1222;
+  color: #ffffff;
+}
+
+html[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+html[data-theme='light'] {
+  color-scheme: light;
+}
+
+.mdc-button {
+  text-transform: none !important;
+  letter-spacing: 0 !important;
+}
+
+.mat-mdc-dialog-container {
+  border-radius: 18px !important;
+}
+
+.mat-mdc-menu-panel {
+  border-radius: 14px !important;
+}
+
+.success-snackbar {
+  background: #1faa68 !important;
+  color: #ffffff !important;
+}
+
+.error-snackbar {
+  background: #e84d67 !important;
+  color: #ffffff !important;
+}
+
+.info-snackbar {
+  background: #3498db !important;
+  color: #ffffff !important;
+}
+
+.warning-snackbar {
+  background: #f39c12 !important;
+  color: #ffffff !important;
+}
+
+.mat-mdc-snack-bar-label {
+  color: #ffffff !important;
+  font-weight: 600 !important;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.18);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.3);
+}

@@ -1,0 +1,62 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-content">
+    <div class="navbar-left">
+      <button mat-icon-button (click)="goToDashboard()" class="logo-btn" type="button">
+        <i class="bi bi-check2-square"></i>
+        <span class="app-name">TaskFlow</span>
+      </button>
+    </div>
+
+    <div class="navbar-right">
+      <div class="theme-toggle">
+        <i class="bi" [ngClass]="isDarkMode ? 'bi-moon-stars-fill' : 'bi-sun-fill'"></i>
+        <mat-slide-toggle
+          [(ngModel)]="isDarkMode"
+          (change)="toggleDarkMode()"
+          class="toggle-switch"
+        ></mat-slide-toggle>
+      </div>
+
+      <button mat-icon-button [matMenuTriggerFor]="userMenu" class="user-menu-btn" type="button">
+        <img
+          [src]="currentUser?.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=default'"
+          [alt]="currentUser?.name || 'User'"
+          class="user-avatar"
+        />
+      </button>
+
+      <mat-menu #userMenu="matMenu" class="user-menu">
+        <div class="user-info">
+          <img
+            [src]="currentUser?.avatar || 'https://api.dicebear.com/7.x/avataaars/svg?seed=default'"
+            [alt]="currentUser?.name || 'User'"
+            class="user-avatar-large"
+          />
+          <div class="user-details">
+            <p class="user-name">{{ currentUser?.name || 'User' }}</p>
+            <p class="user-email">{{ currentUser?.email || 'user@example.com' }}</p>
+          </div>
+        </div>
+
+        <mat-divider></mat-divider>
+
+        <button mat-menu-item (click)="goToProfile()">
+          <i class="bi bi-person"></i>
+          <span>Profile</span>
+        </button>
+
+        <button mat-menu-item (click)="goToDashboard()">
+          <i class="bi bi-grid-3x3-gap"></i>
+          <span>Dashboard</span>
+        </button>
+
+        <mat-divider></mat-divider>
+
+        <button mat-menu-item (click)="logout()" class="logout-btn">
+          <i class="bi bi-box-arrow-right"></i>
+          <span>Logout</span>
+        </button>
+      </mat-menu>
+    </div>
+  </div>
+</mat-toolbar>

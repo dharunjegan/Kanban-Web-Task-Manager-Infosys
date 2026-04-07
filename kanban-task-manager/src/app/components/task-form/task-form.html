@@ -1,0 +1,74 @@
+<div class="task-form-container">
+  <h2 mat-dialog-title>{{ isEdit ? 'Edit Task' : 'Create New Task' }}</h2>
+
+  <form [formGroup]="taskForm" (ngSubmit)="onSubmit()" class="form">
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Task Title</mat-label>
+      <input matInput formControlName="title" placeholder="Enter task title" required />
+      <mat-error *ngIf="taskForm.get('title')?.invalid && taskForm.get('title')?.touched">
+        {{ getErrorMessage('title') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Project Name</mat-label>
+      <input matInput formControlName="projectName" placeholder="Enter project name" required />
+      <mat-error *ngIf="taskForm.get('projectName')?.invalid && taskForm.get('projectName')?.touched">
+        {{ getErrorMessage('projectName') }}
+      </mat-error>
+    </mat-form-field>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Description</mat-label>
+      <textarea
+        matInput
+        formControlName="description"
+        placeholder="Enter task description"
+        rows="3"
+      ></textarea>
+      <mat-error *ngIf="taskForm.get('description')?.invalid && taskForm.get('description')?.touched">
+        {{ getErrorMessage('description') }}
+      </mat-error>
+    </mat-form-field>
+
+    <div class="form-row">
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Priority</mat-label>
+        <mat-select formControlName="priority" required>
+          <mat-option *ngFor="let priority of priorities" [value]="priority">
+            {{ priority.charAt(0).toUpperCase() + priority.slice(1) }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+
+      <mat-form-field appearance="outline" class="half-width">
+        <mat-label>Status</mat-label>
+        <mat-select formControlName="status" required>
+          <mat-option *ngFor="let status of statuses" [value]="status.id">
+            {{ status.title }}
+          </mat-option>
+        </mat-select>
+      </mat-form-field>
+    </div>
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Deadline</mat-label>
+      <input matInput [matDatepicker]="picker" formControlName="deadline" required />
+      <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+      <mat-datepicker #picker></mat-datepicker>
+      <mat-error *ngIf="taskForm.get('deadline')?.invalid && taskForm.get('deadline')?.touched">
+        {{ getErrorMessage('deadline') }}
+      </mat-error>
+    </mat-form-field>
+
+    <div class="button-group">
+      <button mat-raised-button color="primary" type="submit">
+        {{ isEdit ? 'Update Task' : 'Create Task' }}
+      </button>
+
+      <button mat-stroked-button type="button" (click)="onCancel()">
+        Cancel
+      </button>
+    </div>
+  </form>
+</div>
